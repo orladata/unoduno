@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useReveal } from "@/hooks/use-reveal"
-import { createClient } from "@/utils/supabase/client"
+import { useAuth } from "@clerk/nextjs"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface PlanFeature {
@@ -74,6 +74,7 @@ export function PricingSection() {
   const [loadingPkg, setLoadingPkg] = useState<string | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [shakeKey, setShakeKey] = useState(0)
+  const { isLoaded, isSignedIn } = useAuth()
 
   const handleCheckout = async (amount: number, pkgName: string) => {
     setErrorMsg(null)
@@ -85,21 +86,17 @@ export function PricingSection() {
 
     setLoadingPkg(pkgName)
     try {
-      const supabase = createClient()
-      const { data: { session } } = await supabase.auth.getSession()
-      
-      if (!session || !session.user) {
-        window.location.href = `/login?redirect=pricing&plan=${pkgName}`
+      if (!isLoaded) return
+      if (!isSignedIn) {
+        window.location.href = "/sign-in"
         return
       }
-
-      const userId = session.user.id
-
+      
       // Usando a rota já existente de checkout
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount, userId, plan: pkgName }),
+        body: JSON.stringify({ amount, plan: pkgName }),
       })
 
       const data = await res.json()

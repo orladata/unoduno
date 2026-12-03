@@ -1,1 +1,5 @@
-export default function Page() { return null; }
+import { redirect } from "next/navigation"
+
+export default function ResetPasswordPage() {
+  redirect("/sign-in")
+}

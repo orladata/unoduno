@@ -1,4 +1,4 @@
-import { createClient as createServerClient } from "@/utils/supabase/server"
+import { createAdminClient } from "@/utils/supabase/admin"
 import { auth } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { ViralEngineerAnalysis } from "@/components/viral-engineer-analysis"
@@ -10,7 +10,7 @@ export default async function CachedAnalysisPage({ params }: { params: Promise<{
     redirect("/sign-in")
   }
 
-  const supabase = await createServerClient()
+  const supabase = createAdminClient()
 
   const { data: record, error } = await supabase
     .from("processed_videos")

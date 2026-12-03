@@ -2,8 +2,7 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google"
 import { streamText } from "ai"
 import { YoutubeTranscript } from "youtube-transcript"
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3"
-import { createClient as createSupabaseClient } from '@supabase/supabase-js'
-import { createClient as createServerClient } from '@/utils/supabase/server'
+import { createAdminClient } from '@/utils/supabase/admin'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { deductCredits } from '@/utils/credits'
 import { z } from "zod"
@@ -215,10 +214,7 @@ export async function POST(req: Request) {
     }
 
     // ── PHASE 0: Supabase Cache & Idempotency ────────────────────────────────
-    const supabaseAdmin = createSupabaseClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
+    const supabaseAdmin = createAdminClient()
 
     // Verificando Supabase por análises pré-processadas
     const { data: existingVideo } = await supabaseAdmin

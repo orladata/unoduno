@@ -1,4 +1,4 @@
-import { createClient as createServerClient } from "@/utils/supabase/server"
+import { createAdminClient } from "@/utils/supabase/admin"
 import { auth } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { HistoricoClient } from "./historico-client"
@@ -28,7 +28,7 @@ export default async function HistoricoPage() {
     redirect("/sign-in")
   }
 
-  const supabase = await createServerClient()
+  const supabase = createAdminClient()
 
   const { data: historyData, error } = await supabase
     .from("processed_videos")

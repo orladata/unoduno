@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/server"
+import { createAdminClient } from "@/utils/supabase/admin"
 import { redirect } from "next/navigation"
 import { ProfileProvider } from "./profile-context"
 import { DashboardShell } from "./dashboard-shell"
@@ -16,7 +16,7 @@ export default async function DashboardLayout({
   }
 
   const user = await currentUser()
-  const supabase = await createClient()
+  const supabase = createAdminClient()
 
   const { data: profile } = await supabase
     .from("profiles")
