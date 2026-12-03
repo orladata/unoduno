@@ -1,7 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { createClient } from "@/utils/supabase/client"
+import { useClerk } from "@clerk/nextjs"
 import { DashboardSidebar } from "@/components/dashboard-sidebar"
 import { CommandPalette } from "@/components/command-palette"
 
@@ -16,13 +15,10 @@ interface DashboardShellProps {
 }
 
 export function DashboardShell({ profile, children }: DashboardShellProps) {
-  const router = useRouter()
+  const { signOut } = useClerk()
 
   const handleLogout = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push("/")
-    router.refresh()
+    await signOut({ redirectUrl: "/" })
   }
 
   return (

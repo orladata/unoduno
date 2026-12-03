@@ -4,7 +4,7 @@ import { createAdminClient } from "./supabase/admin"
  * Atomically checks if a user has sufficient credit balance and deducts the amount.
  * Immune to race conditions because it operates within a database transaction (SELECT FOR UPDATE).
  * 
- * @param userId - The Supabase user UUID
+ * @param userId - The Clerk user id
  * @param amountInCents - The cost to deduct in cents (e.g., R$ 1.00 = 100)
  * @returns Promise<boolean> - True if deduction was successful, false if insufficient balance or user not found
  */
@@ -38,7 +38,7 @@ export async function deductCredits(userId: string, amountInCents: number): Prom
 /**
  * Helper to fetch a user's current credit balance.
  * 
- * @param userId - The Supabase user UUID
+ * @param userId - The Clerk user id
  * @returns Promise<number> - Current credit balance in cents (default is 0 if not found)
  */
 export async function getCreditBalance(userId: string): Promise<number> {

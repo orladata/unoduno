@@ -1,6 +1,6 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { currentUser } from '@clerk/nextjs/server'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
 
@@ -8,8 +8,7 @@ import Stripe from 'stripe'
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string)
 
 export async function createCheckoutSession(priceId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await currentUser()
 
   if (!user) {
     // If user is not authenticated, return a redirect instruction to login
@@ -33,8 +32,8 @@ export async function createCheckoutSession(priceId: string) {
       mode: 'subscription',
       success_url: `${origin}/dashboard?checkout=success`,
       cancel_url: `${origin}/#precos`,
-      customer_email: user.email,
-      client_reference_id: user.id, // Critical mapping identifier for Supabase updates!
+      customer_email: user.primaryEmailAddress?.emailAddress,
+      client_reference_id: user.id, // Clerk user id, used by the Stripe webhook to credit the profile
       metadata: {
         userId: user.id,
       },

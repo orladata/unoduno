@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { ClerkProvider } from '@clerk/nextjs'
+import { dark } from '@clerk/themes'
+import { ThemeProvider } from '@/components/theme-provider'
+import { Toaster } from 'sonner'
 import './globals.css'
 
 const inter = Inter({
@@ -13,7 +17,6 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   variable: '--font-jetbrains',
   display: 'swap',
   preload: true,
@@ -78,11 +81,6 @@ export const viewport: Viewport = {
   themeColor: '#000000',
   colorScheme: 'dark',
 }
-
-import { ThemeProvider } from '@/components/theme-provider'
-import { Toaster } from 'sonner'
-import { ClerkProvider } from '@clerk/nextjs'
-import { dark } from '@clerk/themes'
 
 export default function RootLayout({
   children,

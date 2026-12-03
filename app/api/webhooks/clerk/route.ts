@@ -1,7 +1,7 @@
 import { Webhook } from 'svix'
 import { headers } from 'next/headers'
 import { WebhookEvent } from '@clerk/nextjs/server'
-import { createClient } from '@supabase/supabase-js'
+import { createAdminClient } from '@/utils/supabase/admin'
 
 export async function POST(req: Request) {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET
@@ -51,16 +51,7 @@ export async function POST(req: Request) {
 
   console.log(`Webhook with and ID of ${id} and type of ${eventType}`)
 
-  // Initialize Supabase admin client
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-  if (!supabaseUrl || !supabaseServiceKey) {
-    console.error('Missing Supabase variables')
-    return new Response('Supabase configuration missing', { status: 500 })
-  }
-
-  const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey)
+  const supabaseAdmin = createAdminClient()
 
   // Sync users to Supabase profiles table
   if (eventType === 'user.created') {

@@ -1,11 +1,8 @@
 import { auth } from "@clerk/nextjs/server"
-import { createClient } from "@supabase/supabase-js"
+import { createAdminClient } from "@/utils/supabase/admin"
 import { NextRequest, NextResponse } from "next/server"
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "",
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ""
-)
+const getSupabase = () => createAdminClient()
 
 // GET - Fetch user's transcription history
 export async function GET(req: NextRequest) {
@@ -21,7 +18,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get("limit") || "50")
     const offset = parseInt(searchParams.get("offset") || "0")
 
-    let query = supabase
+    let query = getSupabase()
       .from("transcriptions")
       .select("*", { count: "exact" })
       .eq("user_id", userId)
@@ -87,7 +84,7 @@ export async function POST(req: NextRequest) {
       ? refined_transcript.split(/\s+/).length
       : original_transcript.split(/\s+/).length
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("transcriptions")
       .insert({
         user_id: userId,
@@ -129,7 +126,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Missing ID" }, { status: 400 })
     }
 
-    const { error } = await supabase
+    const { error } = await getSupabase()
       .from("transcriptions")
       .delete()
       .eq("id", id)
