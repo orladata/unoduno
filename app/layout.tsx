@@ -22,10 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://unoduno.com'),
   title: {
-    default: 'Unoduno — Onde o viral se torna seu',
+    default: 'Loja Unoduno — Equipamentos para criadores de conteúdo',
     template: '%s | Unoduno',
   },
-  description: 'Transforme vídeos virais americanos em conteúdo adaptado para o mercado brasileiro com IA. Tradução neural, reconhecimento de padrões e engenharia de hooks.',
+  description: 'Loja de iluminação, áudio e suportes para criadores de conteúdo, com pagamento via Pix ou cartão.',
   keywords: ['IA', 'YouTube', 'Tradução Neural', 'Criador de Conteúdo', 'Viral', 'Roteiro'],
   authors: [{ name: 'Unoduno' }],
   creator: 'Unoduno',
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: 'Unoduno — Onde o viral se torna seu',
-    description: 'Transforme vídeos virais americanos em conteúdo adaptado para o mercado brasileiro com IA. Tradução neural e engenharia de hooks.',
+    title: 'Loja Unoduno — Equipamentos para criadores de conteúdo',
+    description: 'Loja de iluminação, áudio e suportes para criadores de conteúdo, com pagamento via Pix ou cartão.',
     url: 'https://unoduno.com',
     siteName: 'Unoduno',
     images: [
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Unoduno — Onde o viral se torna seu',
-    description: 'Transforme vídeos virais americanos em conteúdo adaptado para o mercado brasileiro com IA.',
+    title: 'Loja Unoduno — Equipamentos para criadores de conteúdo',
+    description: 'Loja de iluminação, áudio e suportes para criadores de conteúdo, com pagamento via Pix ou cartão.',
     creator: '@unoduno',
     images: ['/og-image.jpg'],
   },

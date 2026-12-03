@@ -41,6 +41,11 @@ export async function POST(req: NextRequest) {
     event.type === "checkout.session.async_payment_succeeded"
   ) {
     const session = event.data.object as Stripe.Checkout.Session
+
+    if (session.metadata?.kind === "store_order") {
+      return NextResponse.json({ received: true, status: "store_order" })
+    }
+
     const userId = session.client_reference_id || session.metadata?.userId
     const amountTotal = session.amount_total // em centavos
 

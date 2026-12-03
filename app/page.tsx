@@ -1,25 +1,28 @@
-import { Navbar } from "@/components/navbar"
-import { HeroSection } from "@/components/hero-section"
+import { AnnouncementBar } from "@/components/store/announcement-bar"
+import { BenefitsStrip } from "@/components/store/benefits-strip"
+import { CheckoutStatusBanner } from "@/components/store/checkout-status-banner"
+import { ProductCatalog } from "@/components/store/product-catalog"
+import { StoreHeader } from "@/components/store/store-header"
+import { StoreHero } from "@/components/store/store-hero"
 import { Footer } from "@/components/footer"
-import dynamic from "next/dynamic"
+import { PRODUCTS } from "@/lib/products"
 
-// Lazy load below-the-fold sections to improve initial page load performance (LCP/FCP)
-const BentoSection = dynamic(() => import("@/components/bento-section").then(mod => mod.BentoSection), { ssr: true })
-const SocialProofSection = dynamic(() => import("@/components/social-proof-section").then(mod => mod.SocialProofSection), { ssr: true })
-const MagicSection = dynamic(() => import("@/components/magic-section").then(mod => mod.MagicSection), { ssr: true })
-const FAQSection = dynamic(() => import("@/components/faq-section").then(mod => mod.FAQSection), { ssr: true })
-const PricingSection = dynamic(() => import("@/components/pricing-section").then(mod => mod.PricingSection), { ssr: true })
+interface HomeProps {
+  readonly searchParams: Promise<{ checkout?: string }>
+}
 
-export default function Home() {
+export default async function Home({ searchParams }: HomeProps) {
+  const { checkout } = await searchParams
+  const checkoutStatus = checkout === "success" || checkout === "cancelled" ? checkout : null
+
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      <HeroSection />
-      <BentoSection />
-      <SocialProofSection />
-      <MagicSection />
-      <FAQSection />
-      <PricingSection />
+    <main className="min-h-screen bg-black text-white">
+      <AnnouncementBar />
+      <StoreHeader />
+      {checkoutStatus && <CheckoutStatusBanner status={checkoutStatus} />}
+      <StoreHero />
+      <BenefitsStrip />
+      <ProductCatalog products={PRODUCTS} />
       <Footer />
     </main>
   )
